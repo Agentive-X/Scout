@@ -20,6 +20,13 @@ This baseline is a set of required design goals, not evidence that controls are 
 
 Unwanted outreach, stale/fabricated personalization, opt-out failures, cross-customer CRM disclosure, and unauthorized commitments. Legal review is required for channels and jurisdictions.
 
+## Prototype controls and limitations
+
+- The prototype has no contact or lead input, customer-list upload, model, email, CRM, or calendar endpoint; the API serves one fixed fictional example with GET only.
+- No consent, opt-out, qualification, or sending-limit decision is inferred.
+- Run locally on loopback only. No authentication or persistence is implemented.
+- Any future outreach requires approved consent, opt-out, sending-limit, human-handoff, and channel policies.
+
 ## Compliance boundary
 
 Assess legal obligations from actual data, customer relationship, compensation, workflow, and jurisdiction. Do not rely on product disclaimers alone. No HIPAA, GLBA/FTC Safeguards, securities, tax, legal-practice, or other compliance claim is made by this document.

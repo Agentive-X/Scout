@@ -4,15 +4,28 @@
 
 This working product brief is based on the public product page reviewed on 2026-11-30. It describes intended behavior, not proof of implementation or production readiness. See https://www.agentivex.online/agents/scout.
 
+## MVP implementation status
+
+The current local prototype displays one fixed, generic inbound scenario and unsent reply for a fictional organization. The UI has no contact, lead, or customer data input, and the API only serves the static sample.
+
+The prototype has no AI/model integration, external account research, email sending, CRM/calendar integration, meeting booking, authentication, or persistence. It makes no qualification, consent, or opt-out decisions and is not ready for customer use.
+
 ## Users and outcome
 
 Sales assistant for inbound lead response, account research, personalized outreach, meeting booking, CRM hygiene, and follow-up.
 
-## Primary workflows
+## Target primary workflows
 
 - Qualify inbound leads using approved criteria and route exceptions.
 - Research an account and draft outreach grounded in current sources.
 - Coordinate a meeting and synchronize an authorized CRM record.
+
+## Prototype workflow
+
+1. Load a fixed fictional inbound scenario from the local API.
+2. Review a generic unsent response and explicit limitations.
+
+This prototype does not implement lead qualification, account research, sending, booking, or CRM synchronization.
 
 ## Guardrails and non-goals
 
