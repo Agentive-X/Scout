@@ -4,27 +4,50 @@
 
 **Sales Agent by [AgentiveX](https://www.agentivex.online/)**
 
-Answers inbound leads in minutes, researches every account, writes outreach that references something real, and books qualified meetings.
+Scout's product direction is inbound lead qualification, account research, and reviewed outreach. This repository currently contains a local synthetic prototype that previews one fixed, generic inbound scenario and reply.
 
-## What Scout does
+## Prototype boundary
 
-- Responds to inbound leads quickly
-- Researches accounts and writes relevant outreach
-- Qualifies prospects and books meetings
+- The API returns one fixed synthetic example. The UI has no contact details, lead forms, customer lists, or free-text input.
+- No real lead or personal data is accepted, stored, or transmitted.
+- No AI/model, external research, email sending, CRM, calendar, meeting booking, authentication, or persistence is implemented.
+- The reply is an unpublished sample, not personalized outreach. Respect consent, opt-outs, sending limits, and human handoff before any future outreach.
 
 [Meet Scout](https://www.agentivex.online/agents/scout)
 
-## About this repository
+## Local development
 
-This starter repository contains product information for Scout. Application source code is not included in this initial setup.
+Requirements: Node.js 22+ and Python 3.11+.
 
-## Support
+Create a Python virtual environment and install the pinned API/test dependencies:
 
-For help, visit [saadmaz.com/contact](https://saadmaz.com/contact) or email [hello@saadmaz.com](mailto:hello@saadmaz.com).
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r services\api\requirements.txt
+```
 
-## License
+Start the API in one terminal:
 
-No license file is included at this time.
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn services.api.app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Install and start the web app in another terminal:
+
+```powershell
+npm ci --prefix apps\web
+npm run dev --prefix apps\web
+```
+
+Open the local Vite URL printed in the terminal. The API listens only on loopback.
+
+## Checks
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest services\api\tests
+npm ci --prefix apps\web
+npm run build --prefix apps\web
+```
 
 ## Engineering documentation
 
