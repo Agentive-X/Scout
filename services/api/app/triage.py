@@ -14,15 +14,22 @@ FREE_EMAIL_DOMAINS = {
     "live.com", "icloud.com", "aol.com", "proton.me", "protonmail.com", "gmx.com",
 }
 OPT_OUT_PATTERN = re.compile(
-    r"\b(unsubscribe|stop (?:emailing|contacting|messaging)|do not (?:contact|email)|don't (?:contact|email)|remove me|opt[- ]?out)\b",
+    r"\b(unsubscribe|opt[- ]?out"
+    r"|(?:stop|quit) (?:emailing|contacting|messaging|sending|calling|texting)"
+    r"|(?:do not|don't|dont|never) (?:contact|email|reach out|call|message|text)"
+    r"|remove (?:me|my (?:email|address|details|number|data))"
+    r"|take me off"
+    r"|no more (?:emails?|messages?|calls?|contact))\b",
     re.IGNORECASE,
 )
 HUMAN_PATTERN = re.compile(
-    r"\b(speak|talk|chat) (?:to|with) (?:a |an )?(?:human|person|someone|real person|sales(?:person)?|representative|rep)\b",
+    r"\b(?:(?:speak|talk|chat) (?:to|with) (?:a |an |the |your |someone (?:from|on) )?"
+    r"(?:human|person|someone|real person|sales(?:person)?(?: team| rep)?|representative|rep|team)"
+    r"|call me|give me a call|phone call|someone from (?:your )?sales)\b",
     re.IGNORECASE,
 )
 COMMITMENT_PATTERN = re.compile(
-    r"\b(pric(?:e|es|ing)|quote|discount|contract|msa|terms|invoice|refund|sla)\b", re.IGNORECASE
+    r"\b(pric(?:e|es|ing)|quote|cost(?:s)?|how much|discount|contract|msa|terms|invoice|refund|sla)\b", re.IGNORECASE
 )
 URGENCY_PATTERN = re.compile(r"\b(asap|urgent|this (?:week|month|quarter)|deadline|right away)\b", re.IGNORECASE)
 
