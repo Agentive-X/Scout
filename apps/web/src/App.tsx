@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { LeadTriagePanel } from "./LeadTriagePanel";
 import { fetchSyntheticLead } from "./api";
 import type { DemoLead } from "./types";
 
@@ -111,6 +112,7 @@ export default function App() {
           policies.
         </p>
       </footer>
+      <LeadTriagePanel />
     </main>
   );
 }

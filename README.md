@@ -6,6 +6,8 @@
 
 Scout's product direction is inbound lead qualification, account research, and reviewed outreach. This repository currently contains a local synthetic prototype that previews one fixed, generic inbound scenario and reply.
 
+See [docs/HANDOFF.md](docs/HANDOFF.md) for the current plan and status, including inbound lead triage (`POST /api/v1/lead-triage`).
+
 ## Prototype boundary
 
 - The API returns one fixed synthetic example. The UI has no contact details, lead forms, customer lists, or free-text input.
