@@ -1,0 +1,757 @@
+{
+ "version": 1,
+ "description": "Synthetic inbound leads labeled by the triage policy (consent and opt-out first, then person or commercial questions, then rubric fit). No real people or companies; domains use .example.",
+ "rubric": "default",
+ "leads": [
+  {
+   "id": "dnc-01",
+   "expected_status": "do_not_contact",
+   "why": "no consent",
+   "lead": {
+    "name": "Ava Reid",
+    "email": "ava@northwind.example",
+    "company": "Northwind",
+    "role": "Head of Ops",
+    "company_size": "201-1000",
+    "country": "US",
+    "message": "We want a demo for our team this quarter.",
+    "consent_to_contact": false
+   }
+  },
+  {
+   "id": "dnc-02",
+   "expected_status": "do_not_contact",
+   "why": "no consent",
+   "lead": {
+    "name": "Ben Ortiz",
+    "email": "ben@contoso.example",
+    "company": "Contoso",
+    "role": "VP Sales",
+    "company_size": "1000+",
+    "country": "GB",
+    "message": "Interested in a pilot.",
+    "consent_to_contact": false
+   }
+  },
+  {
+   "id": "dnc-03",
+   "expected_status": "do_not_contact",
+   "why": "no consent",
+   "lead": {
+    "name": "Cara Lim",
+    "email": "cara@gmail.com",
+    "company": "",
+    "role": "",
+    "company_size": "unknown",
+    "country": "",
+    "message": "Just browsing.",
+    "consent_to_contact": false
+   }
+  },
+  {
+   "id": "dnc-04",
+   "expected_status": "do_not_contact",
+   "why": "no consent beats handoff",
+   "lead": {
+    "name": "Dev Patel",
+    "email": "dev@fabrikam.example",
+    "company": "Fabrikam",
+    "role": "CTO",
+    "company_size": "51-200",
+    "country": "IN",
+    "message": "Can we talk to a person about pricing?",
+    "consent_to_contact": false
+   }
+  },
+  {
+   "id": "dnc-05",
+   "expected_status": "do_not_contact",
+   "why": "unsubscribe",
+   "lead": {
+    "name": "Eli Novak",
+    "email": "eli@tailspin.example",
+    "company": "Tailspin",
+    "role": "Director IT",
+    "company_size": "201-1000",
+    "country": "DE",
+    "message": "Please unsubscribe me from these emails.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "dnc-06",
+   "expected_status": "do_not_contact",
+   "why": "don't reach out",
+   "lead": {
+    "name": "Fay Moss",
+    "email": "fay@adatum.example",
+    "company": "Adatum",
+    "role": "Manager",
+    "company_size": "51-200",
+    "country": "US",
+    "message": "Please don't reach out again.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "dnc-07",
+   "expected_status": "do_not_contact",
+   "why": "take me off list",
+   "lead": {
+    "name": "Gus Hale",
+    "email": "gus@litware.example",
+    "company": "Litware",
+    "role": "Founder",
+    "company_size": "11-50",
+    "country": "CA",
+    "message": "Take me off your mailing list.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "dnc-08",
+   "expected_status": "do_not_contact",
+   "why": "stop sending",
+   "lead": {
+    "name": "Hana Ito",
+    "email": "hana@proseware.example",
+    "company": "Proseware",
+    "role": "Lead Engineer",
+    "company_size": "201-1000",
+    "country": "JP",
+    "message": "Not interested. Stop sending me messages.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "dnc-09",
+   "expected_status": "do_not_contact",
+   "why": "remove my email",
+   "lead": {
+    "name": "Ian Shaw",
+    "email": "ian@yahoo.com",
+    "company": "",
+    "role": "",
+    "company_size": "unknown",
+    "country": "",
+    "message": "I never signed up for this, remove my email.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "dnc-10",
+   "expected_status": "do_not_contact",
+   "why": "no more emails",
+   "lead": {
+    "name": "Jo Kemp",
+    "email": "jo@wingtip.example",
+    "company": "Wingtip",
+    "role": "VP Marketing",
+    "company_size": "1000+",
+    "country": "AU",
+    "message": "No more emails please, we chose another vendor.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "hh-01",
+   "expected_status": "human_handoff",
+   "why": "asks for person",
+   "lead": {
+    "name": "Kai Moon",
+    "email": "kai@margie.example",
+    "company": "Margie Travel",
+    "role": "Director Ops",
+    "company_size": "201-1000",
+    "country": "US",
+    "message": "I'd like to speak to a person before we evaluate.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "hh-02",
+   "expected_status": "human_handoff",
+   "why": "quote",
+   "lead": {
+    "name": "Lea Fox",
+    "email": "lea@humongous.example",
+    "company": "Humongous",
+    "role": "CFO",
+    "company_size": "1000+",
+    "country": "GB",
+    "message": "Can you send a quote for 200 seats?",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "hh-03",
+   "expected_status": "human_handoff",
+   "why": "cost question",
+   "lead": {
+    "name": "Max Ruiz",
+    "email": "max@coho.example",
+    "company": "Coho Winery",
+    "role": "Owner",
+    "company_size": "11-50",
+    "country": "ES",
+    "message": "How much does it cost per user?",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "hh-04",
+   "expected_status": "human_handoff",
+   "why": "discount",
+   "lead": {
+    "name": "Nia Bell",
+    "email": "nia@fourthcoffee.example",
+    "company": "Fourth Coffee",
+    "role": "Head of IT",
+    "company_size": "51-200",
+    "country": "US",
+    "message": "Is there a discount for nonprofits?",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "hh-05",
+   "expected_status": "human_handoff",
+   "why": "contract terms",
+   "lead": {
+    "name": "Oli Park",
+    "email": "oli@lucerne.example",
+    "company": "Lucerne",
+    "role": "Procurement Lead",
+    "company_size": "1000+",
+    "country": "CH",
+    "message": "Please share your MSA and SLA terms.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "hh-06",
+   "expected_status": "human_handoff",
+   "why": "wants a call",
+   "lead": {
+    "name": "Pia Grant",
+    "email": "pia@alpine.example",
+    "company": "Alpine Ski",
+    "role": "Manager",
+    "company_size": "51-200",
+    "country": "AT",
+    "message": "Could someone from sales call me tomorrow?",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "hh-07",
+   "expected_status": "human_handoff",
+   "why": "human",
+   "lead": {
+    "name": "Quin Diaz",
+    "email": "quin@relecloud.example",
+    "company": "Relecloud",
+    "role": "VP Engineering",
+    "company_size": "201-1000",
+    "country": "US",
+    "message": "Can I chat with a human? The bot answers are not enough.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "hh-08",
+   "expected_status": "human_handoff",
+   "why": "invoice/refund",
+   "lead": {
+    "name": "Rae Chen",
+    "email": "rae@blueyonder.example",
+    "company": "Blue Yonder",
+    "role": "Finance Manager",
+    "company_size": "1000+",
+    "country": "US",
+    "message": "We need an invoice for last month and a refund for an extra seat.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "hh-09",
+   "expected_status": "human_handoff",
+   "why": "pricing/contract",
+   "lead": {
+    "name": "Sam Ward",
+    "email": "sam@trey.example",
+    "company": "Trey Research",
+    "role": "Director",
+    "company_size": "201-1000",
+    "country": "NL",
+    "message": "What would the pricing look like for a 3-year contract?",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "hh-10",
+   "expected_status": "human_handoff",
+   "why": "asks for rep",
+   "lead": {
+    "name": "Tia Ross",
+    "email": "tia@woodgrove.example",
+    "company": "Woodgrove Bank",
+    "role": "Head of Security",
+    "company_size": "1000+",
+    "country": "US",
+    "message": "I want to talk with your sales rep about a demo this week.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "q-01",
+   "expected_status": "qualified",
+   "why": "fit+intent+timeline",
+   "lead": {
+    "name": "Uma Hart",
+    "email": "uma@northwind.example",
+    "company": "Northwind",
+    "role": "Head of Operations",
+    "company_size": "201-1000",
+    "country": "US",
+    "message": "We want a demo for the team and plan to replace our current tool this quarter.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "q-02",
+   "expected_status": "qualified",
+   "why": "fit+intent",
+   "lead": {
+    "name": "Vic Lane",
+    "email": "vic@contoso.example",
+    "company": "Contoso",
+    "role": "VP Sales",
+    "company_size": "1000+",
+    "country": "GB",
+    "message": "Looking to evaluate a pilot with the sales team.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "q-03",
+   "expected_status": "qualified",
+   "why": "budget+timeline",
+   "lead": {
+    "name": "Wes Cole",
+    "email": "wes@fabrikam.example",
+    "company": "Fabrikam",
+    "role": "Director of RevOps",
+    "company_size": "51-200",
+    "country": "US",
+    "message": "We have budget approved and want a trial ASAP.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "q-04",
+   "expected_status": "qualified",
+   "why": "integration+trial",
+   "lead": {
+    "name": "Xia Wong",
+    "email": "xia@tailspin.example",
+    "company": "Tailspin Toys",
+    "role": "Chief Revenue Officer",
+    "company_size": "201-1000",
+    "country": "SG",
+    "message": "Need an integration with our CRM; can we start a trial?",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "q-05",
+   "expected_status": "qualified",
+   "why": "migrate+timeline",
+   "lead": {
+    "name": "Yan Berg",
+    "email": "yan@adatum.example",
+    "company": "Adatum",
+    "role": "Sales Manager",
+    "company_size": "1000+",
+    "country": "SE",
+    "message": "Our team wants to migrate off spreadsheets this month.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "q-06",
+   "expected_status": "qualified",
+   "why": "evaluate+demo",
+   "lead": {
+    "name": "Zoe Kim",
+    "email": "zoe@litware.example",
+    "company": "Litware",
+    "role": "Founder & CEO",
+    "company_size": "51-200",
+    "country": "KR",
+    "message": "Evaluating tools for the team, would like a demo.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "q-07",
+   "expected_status": "qualified",
+   "why": "replace+deadline",
+   "lead": {
+    "name": "Abe Lund",
+    "email": "abe@proseware.example",
+    "company": "Proseware",
+    "role": "Head of Growth",
+    "company_size": "201-1000",
+    "country": "DK",
+    "message": "We need to replace our lead router before the deadline next month; demo please.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "q-08",
+   "expected_status": "qualified",
+   "why": "pilot+team",
+   "lead": {
+    "name": "Bea Sato",
+    "email": "bea@wingtip.example",
+    "company": "Wingtip",
+    "role": "Director, Marketing Ops",
+    "company_size": "1000+",
+    "country": "JP",
+    "message": "Interested in a pilot for our team.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "q-09",
+   "expected_status": "qualified",
+   "why": "trial+integration+timeline",
+   "lead": {
+    "name": "Cal Ames",
+    "email": "cal@margie.example",
+    "company": "Margie Travel",
+    "role": "VP Customer Success",
+    "company_size": "201-1000",
+    "country": "US",
+    "message": "Can we set up a trial and an integration test this week?",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "q-10",
+   "expected_status": "qualified",
+   "why": "budget+evaluate",
+   "lead": {
+    "name": "Dot Rhee",
+    "email": "dot@humongous.example",
+    "company": "Humongous Insurance",
+    "role": "Lead, Sales Systems",
+    "company_size": "1000+",
+    "country": "CA",
+    "message": "We have budget for this and want to evaluate.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "q-11",
+   "expected_status": "qualified",
+   "why": "demo+migrate+team",
+   "lead": {
+    "name": "Eve Lowe",
+    "email": "eve@coho.example",
+    "company": "Coho",
+    "role": "Operations Manager",
+    "company_size": "51-200",
+    "country": "NZ",
+    "message": "Our team wants a demo, we plan to migrate soon.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "q-12",
+   "expected_status": "qualified",
+   "why": "pilot+urgent",
+   "lead": {
+    "name": "Fin Doyle",
+    "email": "fin@fourthcoffee.example",
+    "company": "Fourth Coffee",
+    "role": "Head of Sales",
+    "company_size": "201-1000",
+    "country": "IE",
+    "message": "Want to start a pilot right away.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "q-13",
+   "expected_status": "qualified",
+   "why": "evaluate+trial",
+   "lead": {
+    "name": "Gia Russo",
+    "email": "gia@lucerne.example",
+    "company": "Lucerne Publishing",
+    "role": "Director",
+    "company_size": "1000+",
+    "country": "IT",
+    "message": "We're evaluating replacements and want a trial.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "q-14",
+   "expected_status": "qualified",
+   "why": "demo+team+timeline",
+   "lead": {
+    "name": "Hal Pike",
+    "email": "hal@alpine.example",
+    "company": "Alpine",
+    "role": "VP Ops",
+    "company_size": "51-200",
+    "country": "FR",
+    "message": "Need a demo for the team this week.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "q-15",
+   "expected_status": "qualified",
+   "why": "replace+budget",
+   "lead": {
+    "name": "Ivy Nash",
+    "email": "ivy@relecloud.example",
+    "company": "Relecloud",
+    "role": "Chief of Staff",
+    "company_size": "201-1000",
+    "country": "US",
+    "message": "Looking to replace our current tool; budget is set.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "n-01",
+   "expected_status": "nurture",
+   "why": "no fit",
+   "lead": {
+    "name": "Jay Cruz",
+    "email": "jay@gmail.com",
+    "company": "",
+    "role": "Student",
+    "company_size": "unknown",
+    "country": "",
+    "message": "Just curious how this works.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "n-02",
+   "expected_status": "nurture",
+   "why": "no fit",
+   "lead": {
+    "name": "Kim Ngo",
+    "email": "kim@hotmail.com",
+    "company": "Self",
+    "role": "Freelancer",
+    "company_size": "1-10",
+    "country": "VN",
+    "message": "Interesting product.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "n-03",
+   "expected_status": "nurture",
+   "why": "tiny, no intent",
+   "lead": {
+    "name": "Lou Penn",
+    "email": "lou@smallshop.example",
+    "company": "Small Shop",
+    "role": "Owner",
+    "company_size": "1-10",
+    "country": "US",
+    "message": "Saw your post, looks neat.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "n-04",
+   "expected_status": "nurture",
+   "why": "no fit",
+   "lead": {
+    "name": "Mia Ford",
+    "email": "mia@outlook.com",
+    "company": "",
+    "role": "",
+    "company_size": "unknown",
+    "country": "",
+    "message": "Do you have a newsletter?",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "n-05",
+   "expected_status": "nurture",
+   "why": "no intent",
+   "lead": {
+    "name": "Ned Holt",
+    "email": "ned@startup.example",
+    "company": "Startup",
+    "role": "Engineer",
+    "company_size": "11-50",
+    "country": "US",
+    "message": "Bookmarking for later.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "n-06",
+   "expected_status": "nurture",
+   "why": "far off",
+   "lead": {
+    "name": "Ora Vale",
+    "email": "ora@icloud.com",
+    "company": "",
+    "role": "Consultant",
+    "company_size": "1-10",
+    "country": "GB",
+    "message": "Researching tools for a client next year.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "n-07",
+   "expected_status": "nurture",
+   "why": "no intent",
+   "lead": {
+    "name": "Pat Gill",
+    "email": "pat@agency.example",
+    "company": "Agency",
+    "role": "Designer",
+    "company_size": "11-50",
+    "country": "AU",
+    "message": "Love the website design.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "n-08",
+   "expected_status": "nurture",
+   "why": "no fit",
+   "lead": {
+    "name": "Ray Moss",
+    "email": "ray@gmail.com",
+    "company": "",
+    "role": "",
+    "company_size": "unknown",
+    "country": "",
+    "message": "Is this open source?",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "n-09",
+   "expected_status": "nurture",
+   "why": "weak",
+   "lead": {
+    "name": "Sia Dunn",
+    "email": "sia@tiny.example",
+    "company": "Tiny Co",
+    "role": "Intern",
+    "company_size": "1-10",
+    "country": "CA",
+    "message": "My manager asked me to look into tools like this.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "n-10",
+   "expected_status": "nurture",
+   "why": "no fit",
+   "lead": {
+    "name": "Ted Kerr",
+    "email": "ted@yahoo.com",
+    "company": "",
+    "role": "Analyst",
+    "company_size": "unknown",
+    "country": "US",
+    "message": "Just reading about lead routing.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "n-11",
+   "expected_status": "nurture",
+   "why": "press, no intent",
+   "lead": {
+    "name": "Uri Bass",
+    "email": "uri@labs.example",
+    "company": "Labs",
+    "role": "Researcher",
+    "company_size": "11-50",
+    "country": "IL",
+    "message": "Writing an article about sales tools.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "n-12",
+   "expected_status": "nurture",
+   "why": "no fit",
+   "lead": {
+    "name": "Val Ruiz",
+    "email": "val@proton.me",
+    "company": "",
+    "role": "",
+    "company_size": "unknown",
+    "country": "",
+    "message": "What does Scout do?",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "n-13",
+   "expected_status": "nurture",
+   "why": "weak",
+   "lead": {
+    "name": "Wyn Ash",
+    "email": "wyn@studio.example",
+    "company": "Studio",
+    "role": "Owner",
+    "company_size": "1-10",
+    "country": "US",
+    "message": "Maybe later this year.",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "n-14",
+   "expected_status": "nurture",
+   "why": "mentions demo but no fit",
+   "lead": {
+    "name": "Xan Ito",
+    "email": "xan@gmail.com",
+    "company": "",
+    "role": "Hobbyist",
+    "company_size": "unknown",
+    "country": "JP",
+    "message": "Cool demo video!",
+    "consent_to_contact": true
+   }
+  },
+  {
+   "id": "n-15",
+   "expected_status": "nurture",
+   "why": "no intent",
+   "lead": {
+    "name": "Yul Orr",
+    "email": "yul@co.example",
+    "company": "Co",
+    "role": "Engineer",
+    "company_size": "11-50",
+    "country": "DE",
+    "message": "Following your updates.",
+    "consent_to_contact": true
+   }
+  }
+ ]
+}
