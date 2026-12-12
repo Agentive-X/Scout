@@ -213,3 +213,9 @@ footer p {
     flex-direction: column-reverse;
   }
 }
+.triage-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.triage-field { display: grid; gap: 4px; font-size: 0.9rem; }
+.triage-wide { grid-column: 1 / -1; }
+.triage-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
+.triage-table th, .triage-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgb(127 127 127 / 30%); }
+.triage-draft { white-space: pre-wrap; padding: 12px; border-radius: 8px; background: rgb(127 127 127 / 10%); }

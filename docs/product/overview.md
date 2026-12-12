@@ -6,9 +6,7 @@ This working product brief is based on the public product page reviewed on 2026-
 
 ## MVP implementation status
 
-The current local prototype displays one fixed, generic inbound scenario and unsent reply for a fictional organization. The UI has no contact, lead, or customer data input, and the API only serves the static sample.
-
-The prototype has no AI/model integration, external account research, email sending, CRM/calendar integration, meeting booking, authentication, or persistence. It makes no qualification, consent, or opt-out decisions and is not ready for customer use.
+The local prototype triages one inbound lead at a time against an explicit rubric (`POST /api/v1/lead-triage`): it checks consent and opt-out language first, routes requests for a person and pricing/contract topics to a human, returns an explained fit score, and drafts an unsent reply with an opt-out line. There is no account research, sending, CRM/calendar integration, model provider, authentication, or persistence. See [HANDOFF](../HANDOFF.md).
 
 ## Users and outcome
 
@@ -22,10 +20,8 @@ Sales assistant for inbound lead response, account research, personalized outrea
 
 ## Prototype workflow
 
-1. Load a fixed fictional inbound scenario from the local API.
-2. Review a generic unsent response and explicit limitations.
-
-This prototype does not implement lead qualification, account research, sending, booking, or CRM synchronization.
+1. Enter a synthetic inbound lead (contact details, company size, message, consent).
+2. Review the status, score breakdown, human-review reasons, and draft reply. Nothing is sent.
 
 ## Guardrails and non-goals
 

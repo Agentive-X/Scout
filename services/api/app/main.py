@@ -2,6 +2,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
+from .triage import LeadTriage, TriageRequest, triage_lead
+
 
 class DemoLead(BaseModel):
     demo_id: str
@@ -28,8 +30,8 @@ DEMO_LEAD = DemoLead(
 
 app = FastAPI(
     title="Scout Synthetic Demo API",
-    version="0.1.0",
-    description="Local-only API returning one fixed fictional inbound-lead scenario.",
+    version="0.2.0",
+    description="Local-only API for inbound-lead triage with an explicit rubric. Nothing is sent.",
 )
 
 app.add_middleware(
@@ -38,7 +40,7 @@ app.add_middleware(
         "http://127.0.0.1:5173",
         "http://localhost:5173",
     ],
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )
 
@@ -51,3 +53,8 @@ def health_check() -> dict[str, str]:
 @app.get("/api/v1/demo-lead", response_model=DemoLead)
 def get_demo_lead() -> DemoLead:
     return DEMO_LEAD
+
+
+@app.post("/api/v1/lead-triage", response_model=LeadTriage)
+def create_lead_triage(request: TriageRequest) -> LeadTriage:
+    return triage_lead(request)
